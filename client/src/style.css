@@ -6,9 +6,40 @@
     16px 'Segoe UI',
     Arial,
     sans-serif;
-  color: #102e3e;
-  background: #fcfaf5;
+  color-scheme: light;
+  --ink: #102e3e;
+  --muted: #546772;
+  --page: #fcfaf5;
+  --panel: #fff;
+  --soft: #e5ebe9;
+  --border: #ccd3d3;
+  --rule: #dedfd9;
+  --focus: #167283;
+  --warm: #fff0df;
+  --warm-border: #f8dabc;
+  --warm-ink: #903f1a;
+  --error: #9b3116;
   --accent: #ff6937;
+  --tile: #17394a;
+  color: var(--ink);
+  background: var(--page);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #f0f6fa;
+  --muted: #b4c7d3;
+  --page: #0c1925;
+  --panel: #152838;
+  --soft: #203749;
+  --border: #445f72;
+  --rule: #314b5e;
+  --focus: #83d8ea;
+  --warm: #39271f;
+  --warm-border: #67412e;
+  --warm-ink: #ffc39b;
+  --error: #ffb497;
+  --accent: #ff804e;
+  --tile: #162d40;
 }
 body,
 h1,
@@ -39,6 +70,7 @@ header {
   font-weight: 750;
   font-size: 25px;
   letter-spacing: -1px;
+  white-space: nowrap;
 }
 .brand span {
   background: var(--accent);
@@ -48,9 +80,10 @@ header {
   display: flex;
 }
 small {
-  background: #fff0df;
-  border: 1px solid #f8dabc;
-  color: #903f1a;
+  background: var(--warm);
+  border: 1px solid var(--warm-border);
+  color: var(--warm-ink);
+  white-space: nowrap;
   border-radius: 30px;
   padding: 6px 12px;
   font-size: 12px;
@@ -83,7 +116,7 @@ h1 span {
   color: var(--accent);
 }
 p {
-  color: #546772;
+  color: var(--muted);
   line-height: 1.55;
   margin: 14px 0;
 }
@@ -108,8 +141,8 @@ input {
 button {
   cursor: pointer;
   justify-content: center;
-  background: #102e3e;
-  color: white;
+  background: var(--ink);
+  color: var(--page);
   border-radius: 13px;
   padding: 0 22px;
   min-height: 54px;
@@ -122,22 +155,59 @@ button:hover {
 button:active {
   transform: translateY(1px);
 }
+.header-actions {
+  gap: 18px;
+}
+.theme-switch {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  border-radius: 24px;
+}
+.theme-switch button {
+  background: transparent;
+  color: var(--muted);
+  min-height: 34px;
+  border-radius: 20px;
+  padding: 0 13px;
+  font-size: 13px;
+  gap: 6px;
+}
+.theme-switch svg {
+  width: 16px;
+}
+.theme-switch button:hover {
+  background: var(--soft);
+  filter: none;
+}
+.theme-switch button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--page);
+}
+button:focus-visible,
+input:focus-visible,
+.field:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
 .field {
-  background: white;
-  border: 1px solid #ccd3d3;
+  background: var(--panel);
+  border: 1px solid var(--border);
   padding: 0 16px;
   flex: 1;
   min-width: 0;
   height: 54px;
   border-radius: 13px;
-  color: #667881;
-}
-.field:focus-within {
-  outline: 2px solid #238191;
+  color: var(--muted);
 }
 input {
   width: 100%;
-  color: #102e3e;
+  color: var(--ink);
+}
+input::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 .field input {
   outline: none;
@@ -155,7 +225,7 @@ button svg {
 }
 .divider {
   margin: 21px 0;
-  color: #63757c;
+  color: var(--muted);
   font-size: 14px;
   gap: 16px;
 }
@@ -164,13 +234,31 @@ button svg {
   content: '';
   height: 1px;
   flex: 1;
-  background: #dedfd9;
+  background: var(--rule);
 }
 .landscape {
   width: 100%;
 }
+.night-sky,
+[data-theme='dark'] .day-sky {
+  display: none;
+}
+[data-theme='dark'] .night-sky {
+  display: inline;
+}
+[data-theme='dark'] .landscape {
+  --sky-top: #142744;
+  --sky-bottom: #839ec1;
+  --far-ridge: #486994;
+  --ridge: #385780;
+  --snow: #c6dcf4;
+  --shade: #89abcf;
+  --water: #4a88a8;
+  --deep-water: #285879;
+  --trees: #091521;
+}
 [role='alert'] {
-  color: #9b3116;
+  color: var(--error);
 }
 .status {
   text-align: center;
@@ -196,7 +284,7 @@ button svg {
 }
 .warning {
   justify-content: center;
-  background: #ffeddb;
+  background: var(--warm);
   font-size: 14px;
   padding: 7px;
   border-radius: 8px;
@@ -232,7 +320,7 @@ aside .row:first-child button {
   overflow: hidden;
   display: grid;
   place-items: center;
-  background: #17394a;
+  background: var(--tile);
   position: relative;
   color: white;
 }
@@ -281,7 +369,7 @@ nav button {
   padding: 8px 14px;
 }
 nav button:hover {
-  background: #e9eceb;
+  background: var(--soft);
 }
 nav button:last-child {
   background: #bc3827;
@@ -290,10 +378,10 @@ nav button:last-child {
 aside {
   padding: 18px;
   width: 310px;
-  background: white;
+  background: var(--panel);
   display: flex;
   flex-direction: column;
-  border: 1px solid #ddd;
+  border: 1px solid var(--rule);
   border-radius: 16px;
 }
 aside .row {
@@ -306,11 +394,11 @@ aside .row {
 }
 .messages strong {
   display: block;
-  color: #102e3e;
+  color: var(--ink);
   font-size: 14px;
 }
 aside form {
-  border-top: 1px solid #ddd;
+  border-top: 1px solid var(--rule);
   padding-top: 12px;
 }
 aside form button {
@@ -370,6 +458,17 @@ aside form button {
   }
 }
 @media (max-width: 600px) {
+  .header-actions {
+    gap: 8px;
+  }
+  .theme-switch button {
+    min-height: 38px;
+    width: 38px;
+    padding: 0;
+  }
+  .theme-switch span {
+    display: none;
+  }
   nav {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -390,6 +489,35 @@ aside form button {
     left: 5px;
     font-size: 12px;
     padding: 4px;
+  }
+}
+@media (max-width: 420px) {
+  header {
+    padding: 0 3%;
+    gap: 4px;
+  }
+  .brand {
+    font-size: 18px;
+    gap: 5px;
+  }
+  .brand span {
+    padding: 4px;
+  }
+  small {
+    padding: 5px 7px;
+    font-size: 11px;
+    gap: 4px;
+  }
+}
+@media (max-width: 350px) {
+  .header-actions {
+    gap: 4px;
+  }
+  small:before {
+    display: none;
+  }
+  .theme-switch button {
+    width: 34px;
   }
 }
 @media (max-width: 380px) {
@@ -425,7 +553,7 @@ aside form button {
 }
 .seats button,
 .invite .row button {
-  background: #e5ebe9;
+  background: var(--soft);
   color: inherit;
 }
 button:disabled {
@@ -434,7 +562,7 @@ button:disabled {
 }
 .invite {
   border: 0;
-  background: #fcfaf5;
+  background: var(--page);
   color: inherit;
   padding: 24px;
   border-radius: 20px;
@@ -453,8 +581,8 @@ button:disabled {
   margin-top: 22px;
 }
 .invite input {
-  background: white;
-  border: 1px solid #ccd3d3;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px;
 }

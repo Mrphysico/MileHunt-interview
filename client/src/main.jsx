@@ -26,10 +26,47 @@ import {
   UserPlus,
   Mail,
   MountainSnow,
+  Sun,
+  Moon,
 } from 'lucide-react'
 import { startCall } from './call'
 import Landscape from './Landscape'
 import './style.css'
+
+function ThemeSwitch() {
+  const [theme, setTheme] = useState(document.documentElement.dataset.theme)
+
+  function selectTheme(next) {
+    document.documentElement.dataset.theme = next
+    setTheme(next)
+    try {
+      localStorage.setItem('milehunt-theme', next)
+    } catch {
+      // The switch still works for this visit when storage is blocked.
+    }
+  }
+
+  return (
+    <div className="theme-switch" role="group" aria-label="Appearance">
+      {[
+        ['light', 'Light', Sun],
+        ['dark', 'Dark', Moon],
+      ].map(([value, label, Icon]) => (
+        <button
+          key={value}
+          type="button"
+          aria-label={label + ' mode'}
+          aria-pressed={theme === value}
+          title={label + ' mode'}
+          onClick={() => selectTheme(value)}
+        >
+          <Icon size={16} aria-hidden="true" />
+          <span>{label}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
 
 function Header() {
   return (
@@ -40,7 +77,10 @@ function Header() {
         </span>
         Mile Hunt
       </div>
-      <small>Test Version</small>
+      <div className="row header-actions">
+        <small>Test Version</small>
+        <ThemeSwitch />
+      </div>
     </header>
   )
 }
